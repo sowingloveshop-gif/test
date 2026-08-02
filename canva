@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JC Grant & Associates</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#152238;
+    --navy-deep:#0d1626;
+    --ivory:#F7F5EF;
+    --ivory-dim:#EDEAE0;
+    --brass:#A9803D;
+    --brass-light:#C9A768;
+    --slate:#5B6472;
+    --line:#D8D3C4;
+    --green:#3F6B4F;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ivory);
+    color:var(--navy);
+    font-family:'Inter',sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+
+  /* ===== NAV ===== */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(247,245,239,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+    padding:18px 6vw;
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .brand{font-family:'Source Serif 4',serif; font-size:1.15rem; font-weight:600; letter-spacing:0.01em;}
+  .brand span{color:var(--brass);}
+  .navlinks{display:flex; gap:32px; font-size:0.88rem; color:var(--slate);}
+  .navlinks a:hover{color:var(--navy);}
+  .navlinks{display:none;}
+  @media(min-width:760px){.navlinks{display:flex;}}
+
+  /* ===== HERO ===== */
+  .hero{
+    padding:120px 6vw 100px;
+    max-width:1100px; margin:0 auto;
+    position:relative;
+  }
+  .ledger-num{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.75rem; color:var(--brass);
+    letter-spacing:0.15em;
+    margin-bottom:28px;
+    display:flex; align-items:center; gap:12px;
+  }
+  .ledger-num::after{content:"";flex:1;height:1px;background:var(--line);}
+  h1{
+    font-family:'Source Serif 4',serif;
+    font-weight:500;
+    font-size:clamp(2.4rem,5.5vw,4.4rem);
+    line-height:1.05;
+    letter-spacing:-0.01em;
+    max-width:15ch;
+  }
+  h1 em{font-style:italic; color:var(--brass);}
+  .hero-sub{
+    margin-top:28px; font-size:1.15rem; color:var(--slate);
+    max-width:46ch; line-height:1.6;
+  }
+  .hero-cta{
+    margin-top:44px; display:flex; gap:16px; flex-wrap:wrap;
+  }
+  .btn{
+    padding:14px 28px; font-size:0.92rem; font-weight:600;
+    border-radius:2px; transition:all .2s ease;
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn-primary{background:var(--navy); color:var(--ivory);}
+  .btn-primary:hover{background:var(--navy-deep);}
+  .btn-ghost{border:1px solid var(--navy); color:var(--navy);}
+  .btn-ghost:hover{background:var(--navy); color:var(--ivory);}
+
+  /* ===== LEDGER STRIP ===== */
+  .ledger-strip{
+    border-top:1px solid var(--navy);
+    border-bottom:1px solid var(--navy);
+    padding:20px 6vw;
+    display:flex; flex-wrap:wrap; gap:24px 48px;
+    justify-content:space-between;
+    font-family:'JetBrains Mono',monospace; font-size:0.78rem;
+    color:var(--slate); background:var(--ivory-dim);
+  }
+  .ledger-strip b{color:var(--navy); font-weight:600;}
+
+  /* ===== SERVICES ===== */
+  .section{padding:100px 6vw; max-width:1100px; margin:0 auto;}
+  .section-head{margin-bottom:64px;}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace; font-size:0.75rem;
+    color:var(--brass); letter-spacing:0.15em; text-transform:uppercase;
+    margin-bottom:14px;
+  }
+  h2{
+    font-family:'Source Serif 4',serif; font-weight:500;
+    font-size:clamp(1.8rem,3.5vw,2.6rem); max-width:22ch;
+  }
+
+  .ledger-row{
+    display:grid;
+    grid-template-columns:60px 1fr;
+    gap:0 32px;
+    border-top:1px solid var(--line);
+    padding:40px 0;
+    align-items:start;
+  }
+  .ledger-row:last-child{border-bottom:1px solid var(--line);}
+  .ledger-row .acct{
+    font-family:'JetBrains Mono',monospace; font-size:0.85rem;
+    color:var(--brass); padding-top:4px;
+  }
+  .ledger-row h3{
+    font-family:'Source Serif 4',serif; font-weight:600;
+    font-size:1.4rem; margin-bottom:10px;
+  }
+  .ledger-row p{color:var(--slate); max-width:60ch; font-size:1rem;}
+  .ledger-row .tags{
+    margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;
+  }
+  .tag{
+    font-family:'JetBrains Mono',monospace; font-size:0.72rem;
+    color:var(--navy); background:var(--ivory-dim);
+    border:1px solid var(--line);
+    padding:5px 10px; border-radius:2px;
+  }
+
+  /* ===== ABOUT ===== */
+  .about{
+    background:var(--navy); color:var(--ivory);
+  }
+  .about .eyebrow{color:var(--brass-light);}
+  .about h2{color:var(--ivory);}
+  .about-grid{
+    display:grid; grid-template-columns:1fr; gap:48px; margin-top:40px;
+  }
+  @media(min-width:760px){.about-grid{grid-template-columns:1.1fr 0.9fr;}}
+  .about p{color:#C9CFDA; font-size:1.05rem; max-width:56ch; line-height:1.7;}
+  .about p + p{margin-top:20px;}
+  .pillars{
+    display:flex; flex-direction:column; gap:0;
+    border-top:1px solid rgba(255,255,255,0.15);
+  }
+  .pillar{
+    padding:18px 0; border-bottom:1px solid rgba(255,255,255,0.15);
+    display:flex; justify-content:space-between; align-items:center;
+    font-family:'JetBrains Mono',monospace; font-size:0.85rem;
+  }
+  .pillar .check{color:var(--green); font-size:1rem;}
+
+  /* ===== CONTACT ===== */
+  .contact{
+    text-align:left;
+  }
+  .contact-card{
+    border:1px solid var(--navy);
+    padding:56px 6vw;
+    display:grid; gap:36px;
+    grid-template-columns:1fr;
+  }
+  @media(min-width:760px){.contact-card{grid-template-columns:1.2fr 1fr; align-items:center;}}
+  .contact-card h2{margin-bottom:16px;}
+  .contact-card p{color:var(--slate); max-width:44ch;}
+  .contact-list{display:flex; flex-direction:column; gap:18px;}
+  .contact-item{
+    display:flex; justify-content:space-between; align-items:baseline;
+    border-bottom:1px solid var(--line); padding-bottom:14px;
+    font-size:1.05rem;
+  }
+  .contact-item .label{
+    font-family:'JetBrains Mono',monospace; font-size:0.72rem;
+    color:var(--brass); letter-spacing:0.1em; text-transform:uppercase;
+  }
+  .contact-item a:hover{color:var(--brass);}
+
+  footer{
+    padding:36px 6vw; border-top:1px solid var(--line);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+    font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:var(--slate);
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">JC Grant <span>&</span> Associates</div>
+  <div class="navlinks">
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="#contact" class="btn btn-ghost" style="padding:10px 20px; font-size:0.82rem;">Get in touch</a>
+</nav>
+
+<section class="hero">
+  <div class="ledger-num">FILE — JCG · 2026</div>
+  <h1>Financial clarity, <em>systems that work,</em> and marketing that shows up.</h1>
+  <p class="hero-sub">JC Grant & Associates is a back-office partner for growing businesses — handling the books, modernizing the systems behind them, and running the marketing that keeps clients coming in.</p>
+  <div class="hero-cta">
+    <a href="#contact" class="btn btn-primary">Schedule a consultation</a>
+    <a href="#services" class="btn btn-ghost">See services</a>
+  </div>
+</section>
+
+<div class="ledger-strip">
+  <div><b>Bookkeeping</b> · Controller · CFO</div>
+  <div><b>Systems</b> · Automation Review</div>
+  <div><b>Marketing</b> · Social · Web · Content</div>
+  <div>Based in Nashville, TN — serving clients nationwide</div>
+</div>
+
+<section class="section" id="services">
+  <div class="section-head">
+    <div class="eyebrow">Services</div>
+    <h2>Three disciplines. One point of contact.</h2>
+  </div>
+
+  <div class="ledger-row">
+    <div class="acct">01</div>
+    <div>
+      <h3>Bookkeeping, Controller & CFO Services</h3>
+      <p>Monthly bookkeeping and reconciliation, outsourced controller oversight, and fractional CFO-level forecasting, reporting, and financial strategy — sized to where your business is today.</p>
+      <div class="tags">
+        <span class="tag">Monthly bookkeeping</span>
+        <span class="tag">Books cleanup</span>
+        <span class="tag">Controller oversight</span>
+        <span class="tag">Fractional CFO</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="ledger-row">
+    <div class="acct">02</div>
+    <div>
+      <h3>Tech Systems Automation Assessment & Review</h3>
+      <p>A clear-eyed look at the systems and workflows already running your business, with a practical plan for where automation saves time, cuts errors, and frees up your team.</p>
+      <div class="tags">
+        <span class="tag">Systems audit</span>
+        <span class="tag">Workflow automation</span>
+        <span class="tag">Tool consolidation</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="ledger-row">
+    <div class="acct">03</div>
+    <div>
+      <h3>Marketing</h3>
+      <p>Social media management for LinkedIn and Instagram, website updates, email newsletters, and blog or article content — built to keep your business visible and your audience engaged.</p>
+      <div class="tags">
+        <span class="tag">Social media</span>
+        <span class="tag">Website updates</span>
+        <span class="tag">Newsletters</span>
+        <span class="tag">Blogs & articles</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section about" id="about">
+  <div class="eyebrow">About</div>
+  <h2>Built on finance. Fluent in what runs a modern business.</h2>
+  <div class="about-grid">
+    <div>
+      <p>JC Grant & Associates is built on deep finance, accounting, and operational leadership experience — the kind that comes from actually running the numbers for growing companies, not just advising from the sidelines.</p>
+      <p>Paired with modern systems and marketing expertise, that means a single partner who can get your books in order, your operations running cleaner, and your business showing up where your customers already are.</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar"><span>Finance & accounting expertise</span><span class="check">✓</span></div>
+      <div class="pillar"><span>Operational leadership background</span><span class="check">✓</span></div>
+      <div class="pillar"><span>Modern systems fluency</span><span class="check">✓</span></div>
+      <div class="pillar"><span>Marketing that's actually consistent</span><span class="check">✓</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section contact" id="contact">
+  <div class="contact-card">
+    <div>
+      <h2>Let's get your business balanced.</h2>
+      <p>Whether it's the books, the systems, or the marketing — start with a conversation about where things stand today.</p>
+    </div>
+    <div class="contact-list">
+      <div class="contact-item">
+        <span class="label">Contact</span>
+        <span>Jason Grant</span>
+      </div>
+      <div class="contact-item">
+        <span class="label">Phone</span>
+        <a href="tel:6159338280">615-933-8280</a>
+      </div>
+      <div class="contact-item">
+        <span class="label">Email</span>
+        <a href="mailto:jason@jcgrantandassociates.com">jason@jcgrantandassociates.com</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>© 2026 JC Grant & Associates</div>
+  <div>Nashville, TN</div>
+</footer>
+
+</body>
+</html>
